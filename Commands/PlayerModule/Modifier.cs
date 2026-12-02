@@ -13,46 +13,23 @@ public partial class GameScript : GameScriptInterfaceExtended
 
             if (tokens.Length != 3)
             {
-                ShowModifierUsage(args);
+                Game.ShowChatMessage("Usage: /modifier <player> <modifier> <value>", Color.Red, uid);
                 return;
             }
 
-            var fields = typeof(PlayerModifiers).GetFields(
-                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+            string modifierName = ModifierHelper.ResolveModifier(tokens[1], out string[] suggestions);
 
-            var field = fields.FirstOrDefault(f => string.Equals(f.Name, tokens[1], StringComparison.OrdinalIgnoreCase));
-
-            if (field == null)
-            {
-                var starts = fields.Where(f => f.Name.StartsWith(tokens[1], StringComparison.OrdinalIgnoreCase)).ToArray();
-
-                if (starts.Length == 1)
-                    field = starts[0];
-                else
-                {
-                    var matches = starts.Length > 1 ? starts
-                        : [.. fields.Where(f => f.Name.Contains(tokens[1], StringComparison.OrdinalIgnoreCase))];
-
-                    if (matches.Length == 1)
-                        field = matches[0];
-                    else if (matches.Length > 1)
-                    {
-                        string candidates = matches.Length <= 5
-                            ? string.Join(", ", matches.Select(f => f.Name))
-                            : string.Join(", ", matches.Take(5).Select(f => f.Name)) + $" and {matches.Length - 5} more";
-
-                        Game.ShowChatMessage($"Ambiguous modifier '{tokens[1]}'. Candidates: {candidates}.", Color.Red, uid);
-                        return;
-                    }
-                }
-            }
-
-            if (field == null)
+            if (modifierName == null)
             {
                 Game.ShowChatMessage($"Unknown modifier '{tokens[1]}'.", Color.Red, uid);
-                ShowModifierUsage(args);
+
+                if (suggestions.Length > 0)
+                    Game.ShowChatMessage(ModifierHelper.DidYouMean(suggestions), Color.Red, uid);
+
                 return;
             }
+
+            var field = typeof(PlayerModifiers).GetField(modifierName);
 
             object value;
 
@@ -105,33 +82,6 @@ public partial class GameScript : GameScriptInterfaceExtended
             if (affected == 0) return;
 
             Game.ShowChatMessage($"Set {field.Name} to {tokens[2]} for {affected} player(s).", Color.Green, uid);
-        }
-
-        /// <summary>
-        /// Shows usage plus every <see cref="PlayerModifiers"/> field, five
-        /// per message so no single chat message hits the length limit.
-        /// </summary>
-        private static void ShowModifierUsage(UserMessageCallbackArgs args)
-        {
-            int uid = args.User?.UserIdentifier ?? -1;
-            Game.ShowChatMessage("Usage: /modifier <player> <modifier> <value>. Modifiers:", Color.Red, uid);
-
-            List<string> chunk = [];
-
-            foreach (var field in typeof(PlayerModifiers).GetFields(
-                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance))
-            {
-                chunk.Add(field.Name);
-
-                if (chunk.Count == 15)
-                {
-                    Game.ShowChatMessage(string.Join(", ", chunk), Color.Red, uid);
-                    chunk.Clear();
-                }
-            }
-
-            if (chunk.Count > 0)
-                Game.ShowChatMessage(string.Join(", ", chunk), Color.Red, uid);
         }
     }
 }

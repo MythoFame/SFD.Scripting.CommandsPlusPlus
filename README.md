@@ -148,7 +148,7 @@ Moderator tools to directly control players, their gear and movement.
 | `/swap <from> <to>` | Swaps the profiles of two players. |
 | `/user <from> <to>` | Swaps the users of two players. |
 | `/wear <player> <slot> <name> [color1] [color2]` | Gives a player a cosmetic item in the given slot with the given colors. |
-| `/action <player> <action>` | Queues an action for a player whose input is disabled. |
+| `/action <player> <action>` | Queues an [action](https://juansero29.github.io/SFDScripts/namespace_s_f_d_game_script_interface.html#ab320e27fcbe13f51a55be7b25497d3df) for a player whose input is disabled. |
 | `/refill <player>` | Refills a player's ammo as if they used an ammo stash. |
 | `/magnet <player> [area_size] [players\|objects\|all]` | Toggles attraction of nearby players and/or objects toward a player. |
 | `/repulse <player> [area_size] [players\|objects\|all]` | Toggles repulsion of nearby players and/or objects away from a player. |

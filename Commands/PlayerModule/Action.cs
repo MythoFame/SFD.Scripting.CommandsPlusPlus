@@ -13,14 +13,17 @@ public partial class GameScript : GameScriptInterfaceExtended
 
             if (tokens.Length != 2)
             {
-                ShowActionUsage(args);
+                Game.ShowChatMessage("Usage: /action <player> <action>", Color.Red, uid);
                 return;
             }
 
-            if (!Enum.TryParse(tokens[1], true, out PlayerCommandType action) || !Enum.IsDefined(action))
+            if (!EnumHelper<PlayerCommandType>.TryResolve(tokens[1], out PlayerCommandType action, out string[] suggestions))
             {
-                Game.ShowChatMessage($"Invalid action '{tokens[1]}'.", Color.Red, uid);
-                ShowActionUsage(args);
+                Game.ShowChatMessage($"Unknown action '{tokens[1]}'.", Color.Red, uid);
+
+                if (suggestions.Length > 0)
+                    Game.ShowChatMessage(EnumHelper<PlayerCommandType>.DidYouMean(suggestions), Color.Red, uid);
+
                 return;
             }
 
@@ -58,32 +61,6 @@ public partial class GameScript : GameScriptInterfaceExtended
             {
                 Game.ShowChatMessage($"{skipped} player(s) must have their input disabled.", Color.Yellow, uid);
             }
-        }
-
-        /// <summary>
-        /// Shows usage plus every <see cref="PlayerCommandType"/> value, five
-        /// per message so no single chat message hits the length limit.
-        /// </summary>
-        private static void ShowActionUsage(UserMessageCallbackArgs args)
-        {
-            int uid = args.User?.UserIdentifier ?? -1;
-            Game.ShowChatMessage("Usage: /action <player> <action>. Actions:", Color.Red, uid);
-
-            List<string> chunk = [];
-
-            foreach (string name in Enum.GetNames<PlayerCommandType>())
-            {
-                chunk.Add(name);
-
-                if (chunk.Count == 15)
-                {
-                    Game.ShowChatMessage(string.Join(", ", chunk), Color.Red, uid);
-                    chunk.Clear();
-                }
-            }
-
-            if (chunk.Count > 0)
-                Game.ShowChatMessage(string.Join(", ", chunk), Color.Red, uid);
         }
     }
 }

@@ -46,9 +46,13 @@ public partial class GameScript : GameScriptInterfaceExtended
 
             if (tokens.Length >= 2)
             {
-                if (!Enum.TryParse(tokens[1], true, out ai) || !Enum.IsDefined(ai))
+                if (!EnumHelper<PredefinedAIType>.TryResolve(tokens[1], out ai, out string[] suggestions))
                 {
-                    Game.ShowChatMessage("Invalid AI type.", Color.Red, uid);
+                    Game.ShowChatMessage($"Unknown AI type '{tokens[1]}'.", Color.Red, uid);
+
+                    if (suggestions.Length > 0)
+                        Game.ShowChatMessage(EnumHelper<PredefinedAIType>.DidYouMean(suggestions), Color.Red, uid);
+
                     return;
                 }
             }
