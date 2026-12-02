@@ -33,6 +33,7 @@ public partial class GameScript : GameScriptInterfaceExtended
 
             int affected = 0;
             string[] suggestions = [];
+            string lastPackage = string.Empty;
 
             foreach (IPlayer player in players)
             {
@@ -40,7 +41,7 @@ public partial class GameScript : GameScriptInterfaceExtended
 
                 IProfile profile = player.GetProfile();
 
-                if (!RecolorProfile(profile, tokens[1], ref suggestions))
+                if (!RecolorProfile(profile, tokens[1], ref suggestions, ref lastPackage))
                     continue;
 
                 player.SetProfile(profile);
@@ -57,7 +58,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                 return;
             }
 
-            Game.ShowChatMessage($"Applied '{tokens[1]}' to {affected} player(s).", Color.Green, uid);
+            Game.ShowChatMessage($"Applied '{lastPackage}' to {affected} player(s).", Color.Green, uid);
         }
 
         /// <summary>
@@ -67,7 +68,7 @@ public partial class GameScript : GameScriptInterfaceExtended
         /// with no match keep their colors. Empty slots stay empty and Skin
         /// is left untouched. Returns whether any item changed.
         /// </summary>
-        private static bool RecolorProfile(IProfile profile, string input, ref string[] suggestions)
+        private static bool RecolorProfile(IProfile profile, string input, ref string[] suggestions, ref string lastPackage)
         {
             bool changed = false;
 
@@ -91,6 +92,7 @@ public partial class GameScript : GameScriptInterfaceExtended
 
                 if (package == null) continue;
 
+                lastPackage = package;
                 field.SetValue(profile, new IProfileClothingItem(item.Name, package, package));
                 changed = true;
             }

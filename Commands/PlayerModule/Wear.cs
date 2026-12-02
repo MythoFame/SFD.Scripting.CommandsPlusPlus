@@ -39,6 +39,7 @@ public partial class GameScript : GameScriptInterfaceExtended
             }
 
             int affected = 0;
+            string lastItem = string.Empty;
 
             foreach (IPlayer player in players)
             {
@@ -93,12 +94,13 @@ public partial class GameScript : GameScriptInterfaceExtended
 
                 slot.SetValue(profile, new IProfileClothingItem(itemName, color1, color2));
                 player.SetProfile(profile);
+                lastItem = itemName;
                 affected++;
             }
 
             if (affected == 0) return;
 
-            Game.ShowChatMessage($"Set {slot.Name} to '{tokens[2]}' for {affected} player(s).", Color.Green, uid);
+            Game.ShowChatMessage($"Set {slot.Name} to '{lastItem}' for {affected} player(s).", Color.Green, uid);
         }
 
         /// <summary>
