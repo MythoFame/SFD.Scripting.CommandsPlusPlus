@@ -41,11 +41,21 @@ public partial class GameScript : GameScriptInterfaceExtended
             int affected = 0;
             string lastItem = string.Empty;
 
+            bool remove = string.Equals(tokens[2], "none", StringComparison.OrdinalIgnoreCase);
+
             foreach (IPlayer player in players)
             {
                 if (player == null || player.IsRemoved) continue;
 
                 IProfile profile = player.GetProfile();
+
+                if (remove)
+                {
+                    slot.SetValue(profile, new IProfileClothingItem(string.Empty, string.Empty, string.Empty));
+                    player.SetProfile(profile);
+                    affected++;
+                    continue;
+                }
 
                 string itemName = ClothingHelper.ResolveItemName(slot.Name, profile.Gender, tokens[2], out string[] itemSuggestions);
 
@@ -100,7 +110,10 @@ public partial class GameScript : GameScriptInterfaceExtended
 
             if (affected == 0) return;
 
-            Game.ShowChatMessage($"Set {slot.Name} to '{lastItem}' for {affected} player(s).", Color.Green, uid);
+            if (remove)
+                Game.ShowChatMessage($"Removed {slot.Name} from {affected} player(s).", Color.Green, uid);
+            else
+                Game.ShowChatMessage($"Set {slot.Name} to '{lastItem}' for {affected} player(s).", Color.Green, uid);
         }
 
         /// <summary>

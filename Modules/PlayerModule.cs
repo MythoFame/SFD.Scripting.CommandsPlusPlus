@@ -85,7 +85,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                 "<from> <to> - Swaps the users of two players.",
                 permission: CommandHandler.Permission.ModeratorOnly);
             AddCommand("wear", Wear,
-                "<player> <slot> <name> [color1] [color2] - Gives a player a cosmetic item in the given slot with the given colors.",
+                "<player> <slot> <name> [color1] [color2] - Gives a player a cosmetic item in the given slot with the given colors, or 'none' to remove it.",
                 permission: CommandHandler.Permission.ModeratorOnly);
             AddCommand("action", ActionCommand,
                 "<player> <action> - Queues an action for a player whose input is disabled.",
