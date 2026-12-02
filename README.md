@@ -97,7 +97,7 @@ Change how the match itself behaves. Persistent rules like respawns and physics 
 | `/dropin <delay>` | Sets the drop-in spawn delay. Set to `0` or below to disable. |
 | `/gmover {true\|false\|players}` | Controls automatic victory detection, i.e. whether the round may end. Host-only. `true`/`false` enables or disables game over for the current round (not persisted), `players` enables players-only mode; the round ends automatically when only bots are left (persisted). |
 | `/weather <none\|snow\|rain>` | Sets the weather. Moderator-only, not persisted. |
-| `/clear_obj <id>` | Removes all objects with the given ID. Moderator-only. |
+| `/clear_obj <id>` | Removes all [objects](https://notrustybot.github.io/SFD-Tiles/) with the given ID. Moderator-only. |
 | `/bottom <height>` | Sets the world bottom. Moderator-only, not persisted. |
 | `/score <amount>` | Sets the total score. Survival games only. Moderator-only, not persisted. |
 | `/wpnspawn [true\|false]` | Toggles or sets whether weapons spawn on the map. Moderator-only, not persisted. |
@@ -141,7 +141,7 @@ Moderator tools to directly control players, their gear and movement.
 | `/trip <player>` | Trips a player, knocking them down. |
 | `/pos <player>` | Displays the world position of a player. Moderator-only. |
 | `/tag <player> [name\|status]` | Toggles nametag and status bar visibility for a player. |
-| `/modifier <player> <modifier> <value>` | Sets a player modifier to the given value. |
+| `/modifier <player> <modifier> <value>` | Sets a player [modifier](https://github.com/MythoFame/SFD.Modding/blob/master/Scripting/PlayerModifier_default.csv) to the given value. |
 | `/spawn <id>` | Spawns an [object](https://notrustybot.github.io/SFD-Tiles/) with the given ID at your position. |
 | `/burn <player>` | Toggles whether a player is burning. |
 | `/copy <from> <to>` | Copies one player's profile onto another player. |
@@ -169,14 +169,14 @@ Light-hearted extras and visual gags. Permission varies per command.
 | `/lightning <player>` | Summons a lightning strike upon a player. Moderator-only. |
 | `/bot [team] [ai] [name]` | Spawns a robot, optionally on a given team with the given AI and name. Moderator-only. |
 | `/color <player> <color>` | Recolors all of a player's clothing. Moderator-only. |
-| `/bullet <player> [id]` | Sets custom bullets for a player, or disables them if no ID is given. Moderator-only. |
+| `/bullet <player> [id]` | Sets custom [bullets](https://notrustybot.github.io/SFD-Tiles/) for a player, or disables them if no ID is given. Moderator-only. |
 | `/anvil <player>` | Drops a heavy object onto a player. Moderator-only. |
 | `/clone <player> [team] [ai]` | Spawns a clone of a player, optionally on a given team with the given AI. Moderator-only. |
 | `/fart` | Makes you fart. |
 | `/suicide` | Die dramatically. |
 | `/img <index> [bg\|fg]` | Renders a stored image at your position. Moderator-only. |
 | `/effect <effect> [player]` | Plays an effect at a player's position, or yours if omitted. Moderator-only. |
-| `/sound <sound_id>` | Plays a sound. Moderator-only. |
+| `/sound <sound_id>` | Plays a [sound](https://github.com/MythoFame/SFD.Modding/blob/master/Sounds/Sounds.tsv). Moderator-only. |
 | `/trail [effect]` | Sets the trail effect, or clears it if omitted. Moderator-only. |
 
 ## 🖼️ Images
