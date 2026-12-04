@@ -141,14 +141,14 @@ Moderator tools to directly control players, their gear and movement.
 | `/trip <player>` | Trips a player, knocking them down. |
 | `/pos <player>` | Displays the world position of a player. Moderator-only. |
 | `/tag <player> [name\|status]` | Toggles nametag and status bar visibility for a player. |
-| `/modifier <player> <modifier> <value>` | Sets a player [modifier](https://github.com/MythoFame/SFD.Modding/blob/master/Scripting/PlayerModifier_default.csv) to the given value. |
+| `/modifier <player> <modifier> <value>` | Sets a player [modifier](https://mythofame.github.io/SFD.Scripting.Documentation/api/class_s_f_d_game_script_interface_1_1_player_modifiers.html) to the given value. |
 | `/spawn <id>` | Spawns an [object](https://notrustybot.github.io/SFD-Tiles/) with the given ID at your position. |
 | `/burn <player>` | Toggles whether a player is burning. |
 | `/copy <from> <to>` | Copies one player's profile onto another player. |
 | `/swap <from> <to>` | Swaps the profiles of two players. |
 | `/user <from> <to>` | Swaps the users of two players. |
 | `/wear <player> <slot> <name> [color1] [color2]` | Gives a player a cosmetic item in the given slot with the given colors, or `none` to remove it. |
-| `/action <player> <action>` | Queues an [action](https://juansero29.github.io/SFDScripts/namespace_s_f_d_game_script_interface.html#ab320e27fcbe13f51a55be7b25497d3df) for a player whose input is disabled. |
+| `/action <player> <action>` | Queues an [action](https://mythofame.github.io/SFD.Scripting.Documentation/api/namespace_s_f_d_game_script_interface.html#ab320e27fcbe13f51a55be7b25497d3df) for a player whose input is disabled. |
 | `/refill <player>` | Refills a player's ammo as if they used an ammo stash. |
 | `/magnet <player> [area_size] [players\|objects\|all]` | Toggles attraction of nearby players and/or objects toward a player. |
 | `/repulse <player> [area_size] [players\|objects\|all]` | Toggles repulsion of nearby players and/or objects away from a player. |
