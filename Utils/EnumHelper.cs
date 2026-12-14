@@ -9,8 +9,6 @@ public partial class GameScript : GameScriptInterfaceExtended
     /// </summary>
     public static class EnumHelper<T> where T : struct, Enum
     {
-        private const int MAX_SUGGESTIONS = 5;
-
         /// <summary>
         /// Resolves an enum value by exact, prefix or substring name match.
         /// Returns false when nothing matches unambiguously; suggestions
@@ -29,35 +27,13 @@ public partial class GameScript : GameScriptInterfaceExtended
                 return true;
             }
 
-            string[] names = Enum.GetNames<T>();
-
-            string[] starts = [.. names.Where(n => n.StartsWith(input, StringComparison.OrdinalIgnoreCase))];
-
-            if (starts.Length == 1)
+            if (FuzzyMatcher.Resolve(Enum.GetNames<T>(), input, out suggestions) is string name)
             {
-                value = Enum.Parse<T>(starts[0]);
+                value = Enum.Parse<T>(name);
                 return true;
             }
 
-            string[] matches = starts.Length > 1 ? starts
-                : [.. names.Where(n => n.Contains(input, StringComparison.OrdinalIgnoreCase))];
-
-            if (matches.Length == 1)
-            {
-                value = Enum.Parse<T>(matches[0]);
-                return true;
-            }
-
-            suggestions = matches;
             return false;
         }
-
-        /// <summary>
-        /// Formats suggestions as a "Did you mean ...?" message.
-        /// </summary>
-        public static string DidYouMean(string[] suggestions) =>
-            suggestions.Length <= MAX_SUGGESTIONS
-                ? $"Did you mean {string.Join(", ", suggestions)}?"
-                : $"Did you mean {string.Join(", ", suggestions.Take(MAX_SUGGESTIONS))} and {suggestions.Length - MAX_SUGGESTIONS} more?";
     }
 }

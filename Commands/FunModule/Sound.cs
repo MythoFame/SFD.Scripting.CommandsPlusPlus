@@ -24,7 +24,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                 Game.ShowChatMessage($"Unknown sound '{tokens[0]}'.", Color.Red, uid);
 
                 if (suggestions.Length > 0)
-                    Game.ShowChatMessage(SoundHelper.DidYouMean(suggestions), Color.Red, uid);
+                    Game.ShowChatMessage(FuzzyMatcher.DidYouMean(suggestions), Color.Red, uid);
 
                 return;
             }

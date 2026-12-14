@@ -51,7 +51,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                     Game.ShowChatMessage($"Unknown AI type '{tokens[1]}'.", Color.Red, uid);
 
                     if (suggestions.Length > 0)
-                        Game.ShowChatMessage(EnumHelper<PredefinedAIType>.DidYouMean(suggestions), Color.Red, uid);
+                        Game.ShowChatMessage(FuzzyMatcher.DidYouMean(suggestions), Color.Red, uid);
 
                     return;
                 }

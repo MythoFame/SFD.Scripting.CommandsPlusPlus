@@ -22,7 +22,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                 Game.ShowChatMessage($"Unknown action '{tokens[1]}'.", Color.Red, uid);
 
                 if (suggestions.Length > 0)
-                    Game.ShowChatMessage(EnumHelper<PlayerCommandType>.DidYouMean(suggestions), Color.Red, uid);
+                    Game.ShowChatMessage(FuzzyMatcher.DidYouMean(suggestions), Color.Red, uid);
 
                 return;
             }

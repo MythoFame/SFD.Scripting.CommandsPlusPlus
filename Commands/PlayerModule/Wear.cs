@@ -64,7 +64,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                     Game.ShowChatMessage($"Unknown item '{tokens[2]}'.", Color.Red, uid);
 
                     if (itemSuggestions.Length > 0)
-                        Game.ShowChatMessage(ClothingHelper.DidYouMean(itemSuggestions), Color.Red, uid);
+                        Game.ShowChatMessage(FuzzyMatcher.DidYouMean(itemSuggestions), Color.Red, uid);
 
                     continue;
                 }
@@ -81,7 +81,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                         Game.ShowChatMessage($"Unknown color '{tokens[3]}'.", Color.Red, uid);
 
                         if (colorSuggestions.Length > 0)
-                            Game.ShowChatMessage(ClothingHelper.DidYouMean(colorSuggestions), Color.Red, uid);
+                            Game.ShowChatMessage(FuzzyMatcher.DidYouMean(colorSuggestions), Color.Red, uid);
 
                         continue;
                     }
@@ -96,7 +96,7 @@ public partial class GameScript : GameScriptInterfaceExtended
                         Game.ShowChatMessage($"Unknown color '{tokens[4]}'.", Color.Red, uid);
 
                         if (colorSuggestions.Length > 0)
-                            Game.ShowChatMessage(ClothingHelper.DidYouMean(colorSuggestions), Color.Red, uid);
+                            Game.ShowChatMessage(FuzzyMatcher.DidYouMean(colorSuggestions), Color.Red, uid);
 
                         continue;
                     }

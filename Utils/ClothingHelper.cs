@@ -10,8 +10,6 @@ public partial class GameScript : GameScriptInterfaceExtended
     /// </summary>
     public static class ClothingHelper
     {
-        private const int MAX_SUGGESTIONS = 5;
-
         /// <summary>
         /// Valid item names for a profile slot and gender.
         /// </summary>
@@ -34,7 +32,7 @@ public partial class GameScript : GameScriptInterfaceExtended
         /// nothing matches unambiguously; suggestions holds close candidates then.
         /// </summary>
         public static string ResolveItemName(string slot, Gender gender, string input, out string[] suggestions) =>
-            Resolve(GetSlotItemNames(slot, gender), input, out suggestions);
+            FuzzyMatcher.Resolve(GetSlotItemNames(slot, gender), input, out suggestions);
 
         /// <summary>
         /// Color packages for an item's palette channel. Secondary selects the
@@ -60,38 +58,6 @@ public partial class GameScript : GameScriptInterfaceExtended
         /// unambiguously; suggestions holds close candidates then.
         /// </summary>
         public static string ResolveColorPackage(string[] packages, string input, out string[] suggestions) =>
-            Resolve(packages, input, out suggestions);
-
-        /// <summary>
-        /// Formats suggestions as a "Did you mean ...?" message.
-        /// </summary>
-        public static string DidYouMean(string[] suggestions) =>
-            suggestions.Length <= MAX_SUGGESTIONS
-                ? $"Did you mean {string.Join(", ", suggestions)}?"
-                : $"Did you mean {string.Join(", ", suggestions.Take(MAX_SUGGESTIONS))} and {suggestions.Length - MAX_SUGGESTIONS} more?";
-
-        private static string Resolve(string[] candidates, string input, out string[] suggestions)
-        {
-            suggestions = [];
-
-            if (candidates == null || candidates.Length == 0 || string.IsNullOrEmpty(input))
-                return null;
-
-            string exact = candidates.FirstOrDefault(c => string.Equals(c, input, StringComparison.OrdinalIgnoreCase));
-
-            if (exact != null) return exact;
-
-            string[] starts = [.. candidates.Where(c => c.StartsWith(input, StringComparison.OrdinalIgnoreCase))];
-
-            if (starts.Length == 1) return starts[0];
-
-            string[] matches = starts.Length > 1 ? starts
-                : [.. candidates.Where(c => c.Contains(input, StringComparison.OrdinalIgnoreCase))];
-
-            if (matches.Length == 1) return matches[0];
-
-            suggestions = matches;
-            return null;
-        }
+            FuzzyMatcher.Resolve(packages, input, out suggestions);
     }
 }
