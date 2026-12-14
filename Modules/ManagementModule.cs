@@ -26,6 +26,9 @@ public partial class GameScript : GameScriptInterfaceExtended
             AddCommand("reset_modules", ResetModules,
                 "- Resets all modules to their default allowed state. Persisted.",
                 permission: CommandHandler.Permission.HostOnly);
+            AddCommand("doas", Doas,
+                "<user> <command...> - Runs a command as another user.",
+                permission: CommandHandler.Permission.HostOnly);
         }
     }
 }

@@ -47,6 +47,7 @@ The control center. Browse commands and manage other modules. Always available a
 | `/commands [module]` | Display all commands along with their help. If a module is provided, then display only that module's commands and help. |
 | `/toggle_module <module>` | Toggles whether a module is restricted. Restricted modules have all their commands limited to the host. Host-only, persisted. |
 | `/reset_modules` | Resets all modules to their default allowed state. Host-only, persisted. |
+| `/doas <user> <command...>` | Runs a command as another user. Host-only. |
 
 ### Automation
 
